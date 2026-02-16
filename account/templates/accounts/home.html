@@ -1,0 +1,24 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Home{% endblock title %}
+{% block content %}
+
+
+<div class="container mt-5 text-center">
+  <div class="card p-4 shadow">
+    {% if request.user.is_authenticated %}
+      <h2>Welcome {{ request.user.username }}</h2>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger mt-3">
+          Logout
+        </button>
+      </form>
+    {% else %}
+      <h2>Welcome Guest</h2>
+      <a href="{% url 'login' %}" class="btn btn-primary mt-3">Login</a>
+    {% endif %}
+  </div>
+</div>
+
+
+{% endblock %}

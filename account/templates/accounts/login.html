@@ -1,0 +1,35 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Login{% endblock title %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card p-4 shadow">
+        <h3 class="text-center">Login</h3>
+
+        <form method="post">
+          {% csrf_token %}
+          {{ form.username.label_tag }}
+          {{ form.username }}
+
+          {{ form.password.label_tag }}
+          {{ form.password }}
+
+          <button class="btn btn-success w-100 mt-3">Login</button>
+        </form>
+
+        <p class="text-center mt-3">
+          No account?
+          <a href="{% url 'signup' %}">Sign Up</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

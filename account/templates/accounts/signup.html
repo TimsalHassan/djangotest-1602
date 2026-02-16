@@ -1,0 +1,42 @@
+{% extends 'accounts/base.html' %}
+{% load form_tags %}
+
+{% block title %}Signup{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card p-4 shadow">
+        <h3 class="text-center">Sign Up</h3>
+
+        <form method="post">
+          {% csrf_token %}
+          {{ form.username.label_tag }}
+          {{ form.username }}
+
+          {{ form.email.label_tag }}
+          {{ form.email }}
+
+          {{ form.password.label_tag }}
+          {{ form.password }}
+
+          {{ form.confirm_password.label_tag }}
+          {{ form.confirm_password }}
+
+          <button class="btn btn-primary w-100 mt-3">Sign Up</button>
+        </form>
+
+        <p class="text-center mt-3">
+          Already have account?
+          <a href="{% url 'login' %}">Login</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
